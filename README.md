@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hotel Venecia — Huánuco
 
-## Getting Started
+Web del Hotel Venecia hecha en **Next.js 16 (App Router) + TypeScript + Tailwind v4**,
+a partir del diseño del canvas *"Web para hotel boutique"* (tableros `venecia/*`).
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+npm run dev    # http://localhost:3000
+npm run build  # las 6 páginas salen estáticas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mapa del proyecto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Archivo | Qué es |
+| --- | --- |
+| `src/app/page.tsx` | Inicio: hero + buscador, ventajas, 5 habitaciones, el hotel, FAQ, contacto |
+| `src/app/habitaciones/[slug]/page.tsx` | Detalle de habitación (una página por tipo, prerenderizada) |
+| `src/lib/habitaciones.ts` | **Catálogo**: precios, capacidades, textos, fotos y preguntas frecuentes |
+| `src/lib/site.ts` | **Datos de contacto**: WhatsApp, teléfono, correo, dirección, redes |
+| `src/components/reserva-context.tsx` | Fechas y personas compartidas por toda la web |
+| `src/app/globals.css` | Paleta, tipografías y los estilos de botones y campos |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Las fechas y el número de personas se guardan en un contexto, así que el huésped
+elige una vez en el inicio y el mensaje de WhatsApp de cualquier habitación ya va
+con sus datos. No hay motor de reservas: todo cae en WhatsApp o en el teléfono.
 
-## Learn More
+## Antes de publicar
 
-To learn more about Next.js, take a look at the following resources:
+Los textos entre corchetes vienen del diseño y están a propósito: son los datos
+que faltan por confirmar con el dueño.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **`src/lib/site.ts`** — `whatsapp` está vacío: pon el número en formato
+   internacional sin "+" (ej. `"51987654321"`). Faltan también teléfono, correo
+   y los enlaces de Facebook e Instagram.
+2. **`src/lib/habitaciones.ts`** — confirmar plazas de cada cama, metros
+   cuadrados, vista, si la Suite tiene jacuzzi y las respuestas de las FAQ
+   (horarios de desayuno y check-in, pagos, cochera, mascotas).
+3. **Precios** — la Suite figura a S/ 73, por debajo de la Individual (S/ 87).
+   Viene así del diseño; conviene verificarlo.
+4. **Fotos** — hay 8 fotos reales en `public/fotos/`. Las que faltan (baños,
+   escritorios, desayuno servido) se ven como marcadores grises con su etiqueta;
+   basta añadir el `src` en el catálogo para que aparezcan.
+5. **Dominio** — `metadataBase` en `src/app/layout.tsx` apunta a
+   `https://hotelvenecia.pe`: cámbialo por el dominio real.
